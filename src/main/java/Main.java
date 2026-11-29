@@ -1,7 +1,3 @@
-import Decorator.*;
-import Profile.*;
-import TicketFolder.*;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -17,6 +13,10 @@ import java.util.Random;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.function.UnaryOperator;
+
+import Classes.Decorator.*;
+import Classes.Profile.*;
+import Classes.TicketFolder.*;
 
 public class Main {
    

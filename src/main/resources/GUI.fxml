@@ -39,6 +39,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -52,11 +53,11 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Classes.Controller.BookingApplicationController">
   <children>
-      <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+      <TabPane fx:id="tabPane" prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <tabs>
-          <Tab text="Flights">
+          <Tab fx:id="flightTab" text="Flights">
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="298.0" prefWidth="689.0">
                      <children>
@@ -74,24 +75,24 @@
                                  <children>
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                        <children>
-                                          <ComboBox prefWidth="150.0" promptText="Travel Class" />
-                                          <CheckBox mnemonicParsing="false" text="Child Bonus" />
-                                          <CheckBox layoutX="176.0" layoutY="26.0" mnemonicParsing="false" text="Disability Bonus" />
-                                          <CheckBox layoutX="265.0" layoutY="26.0" mnemonicParsing="false" text="Use Points" />
-                                          <CheckBox layoutX="355.0" layoutY="26.0" mnemonicParsing="false" text="Extra Baggage" />
+                                          <ComboBox fx:id="flightClass" prefWidth="150.0" promptText="Travel Class" />
+                                          <CheckBox fx:id="flightChildBonus" mnemonicParsing="false" text="Child Bonus" />
+                                          <CheckBox fx:id="flightDisabilityBonus" layoutX="176.0" layoutY="26.0" mnemonicParsing="false" text="Disability Bonus" />
+                                          <CheckBox fx:id="flightUsePoints" layoutX="265.0" layoutY="26.0" mnemonicParsing="false" text="Use Points" />
+                                          <CheckBox fx:id="flightExtraBaggage" layoutX="355.0" layoutY="26.0" mnemonicParsing="false" text="Extra Baggage" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <TextField text="Where from?" />
-                                          <Button mnemonicParsing="false" text="⇄" />
-                                          <TextField text="Where to?" />
-                                          <DatePicker promptText="Departure Date" />
+                                          <TextField fx:id="flightOrigin" text="Where from?" />
+                                          <Button fx:id="flightSwap" mnemonicParsing="false" text="⇄" />
+                                          <TextField fx:id="flightDestination" text="Where to?" />
+                                          <DatePicker fx:id="flightDeparture" promptText="Departure Date" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Flight" />
+                                          <Button fx:id="flightSearch" mnemonicParsing="false" onAction="#searchFlightTickets" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Flight" />
                                        </children>
                                     </HBox>
                                  </children>
@@ -105,7 +106,7 @@
                   </AnchorPane>
             </content>
           </Tab>
-          <Tab text="Hotels">
+          <Tab fx:id="hotelTab" text="Hotels">
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
@@ -123,23 +124,23 @@
                                  <children>
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                        <children>
-                                          <ComboBox prefWidth="150.0" promptText="Room Class" />
-                                          <CheckBox mnemonicParsing="false" text="Child Bonus" />
-                                          <CheckBox layoutX="176.0" layoutY="26.0" mnemonicParsing="false" text="Disability Bonus" />
-                                          <CheckBox layoutX="265.0" layoutY="26.0" mnemonicParsing="false" text="Use Points" />
-                                          <CheckBox layoutX="355.0" layoutY="26.0" mnemonicParsing="false" text="Extra Baggage" />
+                                          <ComboBox fx:id="hotelClass" prefWidth="150.0" promptText="Room Class" />
+                                          <CheckBox fx:id="hotelChildBonus" mnemonicParsing="false" text="Child Bonus" />
+                                          <CheckBox fx:id="hotelDisabilityBonus" layoutX="176.0" layoutY="26.0" mnemonicParsing="false" text="Disability Bonus" />
+                                          <CheckBox fx:id="hotelUsePoints" layoutX="265.0" layoutY="26.0" mnemonicParsing="false" text="Use Points" />
+                                          <CheckBox fx:id="hotelExtraBaggage" layoutX="355.0" layoutY="26.0" mnemonicParsing="false" text="Extra Baggage" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <TextField text="Destination / Hotel Name" />
-                                          <DatePicker promptText="Check-in Date" />
-                                          <DatePicker layoutX="467.0" layoutY="22.0" promptText="Check-out Date" />
+                                          <TextField fx:id="hotelDestination" text="Destination / Hotel Name" />
+                                          <DatePicker fx:id="hotelCheckIn" promptText="Check-in Date" />
+                                          <DatePicker fx:id="hotelCheckOut" layoutX="467.0" layoutY="22.0" promptText="Check-out Date" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Hotel" />
+                                          <Button fx:id="hotelSearch" mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Hotel" />
                                        </children>
                                     </HBox>
                                  </children>
@@ -152,7 +153,7 @@
                      </children></AnchorPane>
             </content>
           </Tab>
-            <Tab text="Profile">
+            <Tab fx:id="profileTab" text="Profile">
                <content>
                   <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
@@ -185,11 +186,11 @@
                                           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                       </rowConstraints>
                                        <children>
-                                          <TextField GridPane.columnIndex="1" />
-                                          <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                          <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                          <TextField GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                          <TextField GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                          <TextField fx:id="fullName" GridPane.columnIndex="1" />
+                                          <TextField fx:id="email" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <TextField fx:id="phoneNumber" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <TextField fx:id="address" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <TextField fx:id="passportNumber" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                                           <Label text="Full Name" />
                                           <Label text="Email" GridPane.rowIndex="1" />
                                           <Label text="Phone Number" GridPane.rowIndex="2" />
@@ -199,15 +200,15 @@
                                           <Label text="Nationality" GridPane.rowIndex="6" />
                                           <Label text="Passport Number" GridPane.rowIndex="7" />
                                           <Label prefWidth="513.0" text="Loyalty Points" GridPane.rowIndex="8" />
-                                          <DatePicker prefHeight="26.0" prefWidth="482.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                                          <Label text="100 points" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                                          <ComboBox prefHeight="26.0" prefWidth="579.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                                          <ComboBox prefHeight="26.0" prefWidth="556.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                          <DatePicker fx:id="dateOfBirth" prefHeight="26.0" prefWidth="482.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                          <Label fx:id="loyaltyPoints" text="100 points" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                          <ComboBox fx:id="nationality" prefHeight="26.0" prefWidth="579.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                          <ComboBox fx:id="gender" prefHeight="26.0" prefWidth="556.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                                        </children>
                                     </GridPane>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Save Profile" />
+                                          <Button fx:id="saveProfile" mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Save Profile" />
                                        </children>
                                     </HBox>
                                  </children>
@@ -220,13 +221,13 @@
                      </children></AnchorPane>
                </content>
             </Tab>
-            <Tab text="Settings">
+            <Tab fx:id="settingsTab" text="Settings">
                <content>
                   <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="1000.0" spacing="20.0" style="-fx-background-color: #f8f9fa;">
                            <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Profile">
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Settings">
                                  <font>
                                     <Font size="64.0" />
                                  </font>
@@ -252,15 +253,15 @@
                                           <Label text="Font Size" GridPane.rowIndex="1" />
                                           <Label text="Background Color" GridPane.rowIndex="2" />
                                           <Label text="Text Color" GridPane.rowIndex="3" />
-                                          <ComboBox prefHeight="26.0" prefWidth="576.0" GridPane.columnIndex="1" />
-                                          <Slider GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                          <ColorPicker prefHeight="26.0" prefWidth="474.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                          <ColorPicker prefHeight="26.0" prefWidth="520.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                          <ComboBox fx:id="language" prefHeight="26.0" prefWidth="576.0" GridPane.columnIndex="1" />
+                                          <Slider fx:id="fontSize" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <ColorPicker fx:id="backgroundColor" prefHeight="26.0" prefWidth="474.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                          <ColorPicker fx:id="textColor" prefHeight="26.0" prefWidth="520.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                        </children>
                                     </GridPane>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Apply Layout" />
+                                          <Button fx:id="applyLayout" mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Apply Layout" />
                                        </children>
                                     </HBox>
                                  </children>
@@ -272,6 +273,25 @@
                         </VBox>
                      </children></AnchorPane>
                </content>
+            </Tab>
+            <Tab fx:id="searchTab" onClosed="#clearSearch" text="Search">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <ListView fx:id="bookingList" layoutX="112.0" layoutY="154.0" prefHeight="362.0" prefWidth="774.0" />
+                        <Label fx:id="searchLabel" layoutX="425.0" layoutY="42.0" text="Label">
+                           <font>
+                              <Font size="64.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </Tab>
+            <Tab fx:id="bookingTab" text="Book">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+              </content>
             </Tab>
         </tabs>
       </TabPane>
