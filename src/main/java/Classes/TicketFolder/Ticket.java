@@ -1,5 +1,8 @@
 package Classes.TicketFolder;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Ticket {
     private int TicketIdentifier;
     private int TicketPrice;
@@ -11,6 +14,9 @@ public abstract class Ticket {
     private String TicketDocumentRequired;
     // Stored as text: real card numbers (13-19 digits) do not fit in an int.
     private String CreditCard;
+    // Chosen when the ticket is booked (decorator options), so the booking can be modified later.
+    private String TicketClass;
+    private ArrayList<String> TicketExtras = new ArrayList<>();
 
     /** Human-readable kind of ticket, e.g. "Transport" or "Hotel". */
     protected abstract String getKind();
@@ -42,6 +48,12 @@ public abstract class Ticket {
     public String getCreditCard(){
         return CreditCard;
     }
+    public String getTicketClass() {
+        return TicketClass;
+    }
+    public List<String> getTicketExtras() {
+        return TicketExtras;
+    }
     public void setTicketIdentifier(int TicketIdentifier) {
         this.TicketIdentifier = TicketIdentifier;
     }
@@ -69,6 +81,12 @@ public abstract class Ticket {
     public void setCreditCard(String CreditCard) {
         this.CreditCard = CreditCard;
     }
+    public void setTicketClass(String TicketClass) {
+        this.TicketClass = TicketClass;
+    }
+    public void setTicketExtras(List<String> TicketExtras) {
+        this.TicketExtras = new ArrayList<>(TicketExtras);
+    }
 
     /** Card number with everything except the last 4 digits hidden. */
     public String getMaskedCreditCard() {
@@ -87,6 +105,8 @@ public abstract class Ticket {
         appendLine(sb, "From", TicketOrigin);
         appendLine(sb, "Destination", TicketDestination);
         appendLine(sb, "Document", TicketDocumentRequired);
+        appendLine(sb, "Class", TicketClass);
+        appendLine(sb, "Extras", String.join(", ", TicketExtras));
         appendLine(sb, "Card", getMaskedCreditCard());
         appendLine(sb, "Price", TicketPrice + "€");
         return sb.toString();

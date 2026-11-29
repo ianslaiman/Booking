@@ -35,12 +35,11 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ColorPicker?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
@@ -73,19 +72,11 @@
                                     <Insets top="20.0" />
                                  </padding>
                                  <children>
-                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
-                                       <children>
-                                          <ComboBox fx:id="flightClass" prefWidth="150.0" promptText="Travel Class" />
-                                          <CheckBox fx:id="flightChildBonus" mnemonicParsing="false" text="Child Bonus" />
-                                          <CheckBox fx:id="flightDisabilityBonus" layoutX="176.0" layoutY="26.0" mnemonicParsing="false" text="Disability Bonus" />
-                                          <CheckBox fx:id="flightUsePoints" layoutX="265.0" layoutY="26.0" mnemonicParsing="false" text="Use Points" />
-                                          <CheckBox fx:id="flightExtraBaggage" layoutX="355.0" layoutY="26.0" mnemonicParsing="false" text="Extra Baggage" />
-                                       </children>
-                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" />
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
                                           <TextField fx:id="flightOrigin" text="Where from?" />
-                                          <Button fx:id="flightSwap" mnemonicParsing="false" text="⇄" />
+                                          <Button fx:id="flightSwap" mnemonicParsing="false" onAction="#onFlightSwap" text="⇄" />
                                           <TextField fx:id="flightDestination" text="Where to?" />
                                           <DatePicker fx:id="flightDeparture" promptText="Departure Date" />
                                        </children>
@@ -97,6 +88,7 @@
                                     </HBox>
                                  </children>
                               </VBox>
+                              <Label fx:id="flightError" text="." />
                            </children>
                            <padding>
                               <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
@@ -122,15 +114,7 @@
                                     <Insets top="20.0" />
                                  </padding>
                                  <children>
-                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
-                                       <children>
-                                          <ComboBox fx:id="hotelClass" prefWidth="150.0" promptText="Room Class" />
-                                          <CheckBox fx:id="hotelChildBonus" mnemonicParsing="false" text="Child Bonus" />
-                                          <CheckBox fx:id="hotelDisabilityBonus" layoutX="176.0" layoutY="26.0" mnemonicParsing="false" text="Disability Bonus" />
-                                          <CheckBox fx:id="hotelUsePoints" layoutX="265.0" layoutY="26.0" mnemonicParsing="false" text="Use Points" />
-                                          <CheckBox fx:id="hotelExtraBaggage" layoutX="355.0" layoutY="26.0" mnemonicParsing="false" text="Extra Baggage" />
-                                       </children>
-                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" />
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
                                           <TextField fx:id="hotelDestination" text="Destination / Hotel Name" />
@@ -140,11 +124,12 @@
                                     </HBox>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button fx:id="hotelSearch" mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Hotel" />
+                                          <Button fx:id="hotelSearch" mnemonicParsing="false" onAction="#searchHotelTickets" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Hotel" />
                                        </children>
                                     </HBox>
                                  </children>
                               </VBox>
+                              <Label fx:id="hotelError" text="." />
                            </children>
                            <padding>
                               <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
@@ -155,9 +140,9 @@
           </Tab>
             <Tab fx:id="profileTab" text="Profile">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="1000.0" spacing="20.0" style="-fx-background-color: #f8f9fa;">
+                  <ScrollPane fx:id="profileScroll" fitToWidth="true" style="-fx-background: #f8f9fa;">
+                     <content>
+                        <VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: #f8f9fa;">
                            <children>
                               <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Profile">
                                  <font>
@@ -208,62 +193,30 @@
                                     </GridPane>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button fx:id="saveProfile" mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Save Profile" />
+                                          <Button fx:id="saveProfile" mnemonicParsing="false" onAction="#onProfileSave" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Save Profile" />
                                        </children>
                                     </HBox>
                                  </children>
                               </VBox>
-                           </children>
-                           <padding>
-                              <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
-                           </padding>
-                        </VBox>
-                     </children></AnchorPane>
-               </content>
-            </Tab>
-            <Tab fx:id="settingsTab" text="Settings">
-               <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="1000.0" spacing="20.0" style="-fx-background-color: #f8f9fa;">
-                           <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Settings">
-                                 <font>
-                                    <Font size="64.0" />
-                                 </font>
-                              </Text>
-                              <VBox prefWidth="800.0" spacing="15.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 14, 0, 0, 4);;">
+                              <Label fx:id="profileError" text="." />
+                              <VBox prefWidth="800.0" spacing="15.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 14, 0, 0, 4);">
                                  <padding>
-                                    <Insets top="20.0" />
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                  </padding>
                                  <children>
-                                    <GridPane hgap="15.0" vgap="12.0">
-                                       <columnConstraints>
-                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                       </columnConstraints>
-                                       <rowConstraints>
-                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                       </rowConstraints>
+                                    <Text strokeType="OUTSIDE" strokeWidth="0.0" text="My Bookings">
+                                       <font>
+                                          <Font size="32.0" />
+                                       </font>
+                                    </Text>
+                                    <ListView fx:id="reservationList" prefHeight="250.0" />
+                                    <HBox alignment="CENTER" spacing="15.0">
                                        <children>
-                                          <Label text="Language" />
-                                          <Label text="Font Size" GridPane.rowIndex="1" />
-                                          <Label text="Background Color" GridPane.rowIndex="2" />
-                                          <Label text="Text Color" GridPane.rowIndex="3" />
-                                          <ComboBox fx:id="language" prefHeight="26.0" prefWidth="576.0" GridPane.columnIndex="1" />
-                                          <Slider fx:id="fontSize" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                          <ColorPicker fx:id="backgroundColor" prefHeight="26.0" prefWidth="474.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                          <ColorPicker fx:id="textColor" prefHeight="26.0" prefWidth="520.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                       </children>
-                                    </GridPane>
-                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Button fx:id="applyLayout" mnemonicParsing="false" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Apply Layout" />
+                                          <Button fx:id="modifyReservation" mnemonicParsing="false" onAction="#onModifyReservation" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Modify Booking" />
+                                          <Button fx:id="cancelReservation" mnemonicParsing="false" onAction="#onCancelReservation" style="-fx-background-color: #d93025; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Cancel Booking" />
                                        </children>
                                     </HBox>
+                                    <Label fx:id="reservationMessage" text="." wrapText="true" />
                                  </children>
                               </VBox>
                            </children>
@@ -271,7 +224,8 @@
                               <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
                            </padding>
                         </VBox>
-                     </children></AnchorPane>
+                     </content>
+                  </ScrollPane>
                </content>
             </Tab>
             <Tab fx:id="searchTab" onClosed="#clearSearch" text="Search">
@@ -284,14 +238,134 @@
                               <Font size="64.0" />
                            </font>
                         </Label>
+                        <Label fx:id="searchError" layoutX="112.0" layoutY="530.0" text="." />
                      </children>
                   </AnchorPane>
               </content>
             </Tab>
             <Tab fx:id="bookingTab" text="Book">
-              <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-              </content>
+               <content>
+                  <ScrollPane fitToWidth="true" style="-fx-background: #f8f9fa;">
+                     <content>
+                        <VBox alignment="TOP_CENTER" spacing="20.0" style="-fx-background-color: #f8f9fa;">
+                           <children>
+                              <Text fx:id="bookingTitle" strokeType="OUTSIDE" strokeWidth="0.0" text="Booking">
+                                 <font>
+                                    <Font size="64.0" />
+                                 </font>
+                              </Text>
+                              <HBox alignment="TOP_CENTER" spacing="20.0">
+                                 <children>
+                                    <VBox prefWidth="380.0" spacing="10.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 14, 0, 0, 4);">
+                                       <padding>
+                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                       </padding>
+                                       <children>
+                                          <Label text="Ticket Info">
+                                             <font>
+                                                <Font size="24.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="ticketInformation" text="." wrapText="true">
+                                             <font>
+                                                <Font size="16.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="500.0" spacing="12.0" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 14, 0, 0, 4);">
+                                       <padding>
+                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                       </padding>
+                                       <children>
+                                          <!-- Only shown when modifying a reservation -->
+                                          <VBox fx:id="modifyFields" spacing="12.0">
+                                             <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                                   <children>
+                                                      <Label fx:id="modifyDateLabel" prefWidth="130.0" text="Departure Date" />
+                                                      <DatePicker fx:id="modifyDate" prefWidth="280.0" />
+                                                   </children>
+                                                </HBox>
+                                                <HBox fx:id="modifyTimeRow" alignment="CENTER_LEFT" spacing="15.0">
+                                                   <children>
+                                                      <Label prefWidth="130.0" text="Departure Time" />
+                                                      <ComboBox fx:id="modifyTime" prefWidth="280.0" />
+                                                   </children>
+                                                </HBox>
+                                                <HBox fx:id="modifyCheckOutRow" alignment="CENTER_LEFT" spacing="15.0">
+                                                   <children>
+                                                      <Label prefWidth="130.0" text="Check-out Date" />
+                                                      <DatePicker fx:id="modifyCheckOut" prefWidth="280.0" />
+                                                   </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                                   <children>
+                                                      <Label fx:id="modifyBrandLabel" prefWidth="130.0" text="Airline" />
+                                                      <ComboBox fx:id="modifyBrand" prefWidth="280.0" />
+                                                   </children>
+                                                </HBox>
+                                                <HBox fx:id="modifyOriginRow" alignment="CENTER_LEFT" spacing="15.0">
+                                                   <children>
+                                                      <Label prefWidth="130.0" text="From" />
+                                                      <ComboBox fx:id="modifyOrigin" prefWidth="280.0" />
+                                                   </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                                   <children>
+                                                      <Label fx:id="modifyDestinationLabel" prefWidth="130.0" text="Destination" />
+                                                      <ComboBox fx:id="modifyDestination" prefWidth="280.0" />
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                             <children>
+                                                <Label fx:id="ticketClassLabel" prefWidth="130.0" text="Ticket Class" />
+                                                <ComboBox fx:id="ticketClass" prefWidth="280.0" />
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                             <children>
+                                                <Label prefWidth="130.0" text="Extras" />
+                                                <VBox spacing="8.0">
+                                                   <children>
+                                                      <CheckBox fx:id="extraOne" mnemonicParsing="false" text="Extra" />
+                                                      <CheckBox fx:id="extraTwo" mnemonicParsing="false" text="Extra" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                             <children>
+                                                <Label prefWidth="130.0" text="Credit Card" />
+                                                <TextField fx:id="creditCard" prefWidth="280.0" promptText="Card number" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <Label fx:id="price" text="Price: ">
+                                 <font>
+                                    <Font size="32.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="priceDescription" text="." />
+                              <Button fx:id="processBooking" mnemonicParsing="false" onAction="#onProcessBooking" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="PURCHASE">
+                                 <font>
+                                    <Font size="32.0" />
+                                 </font>
+                              </Button>
+                              <Label fx:id="bookingError" text="." />
+                           </children>
+                           <padding>
+                              <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                           </padding>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+               </content>
             </Tab>
         </tabs>
       </TabPane>
