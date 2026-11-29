@@ -1,7 +1,7 @@
 package UI_Format;
 
+import Facade.BookingCoordinator;
 import Facade.BookingFacade;
-import Facade.BookingCoordinator; // <-- Import the coordinator
 import Profile.ProfilePrimary;
 
 public class App {

@@ -1,9 +1,9 @@
 package Facade;
 
+import Booking.*;
 import Profile.*;
 import TicketFolder.*;
 import TicketPrices.*;
-import Booking.*;
 
 public class BookingFacade {
 
