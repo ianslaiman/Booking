@@ -75,15 +75,15 @@
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" />
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <TextField fx:id="flightOrigin" text="Where from?" />
+                                          <TextField fx:id="flightOrigin" promptText="Where from?" />
                                           <Button fx:id="flightSwap" mnemonicParsing="false" onAction="#onFlightSwap" text="⇄" />
-                                          <TextField fx:id="flightDestination" text="Where to?" />
+                                          <TextField fx:id="flightDestination" promptText="Where to?" />
                                           <DatePicker fx:id="flightDeparture" promptText="Departure Date" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button fx:id="flightSearch" mnemonicParsing="false" onAction="#searchFlightTickets" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Flight" />
+                                          <Button fx:id="flightSearch" mnemonicParsing="false" onAction="#searchFlightTickets" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search Flights" />
                                        </children>
                                     </HBox>
                                  </children>
@@ -117,14 +117,14 @@
                                     <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" />
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <TextField fx:id="hotelDestination" text="Destination / Hotel Name" />
+                                          <TextField fx:id="hotelDestination" promptText="Destination" />
                                           <DatePicker fx:id="hotelCheckIn" promptText="Check-in Date" />
                                           <DatePicker fx:id="hotelCheckOut" layoutX="467.0" layoutY="22.0" promptText="Check-out Date" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                        <children>
-                                          <Button fx:id="hotelSearch" mnemonicParsing="false" onAction="#searchHotelTickets" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search &amp; Book Hotel" />
+                                          <Button fx:id="hotelSearch" mnemonicParsing="false" onAction="#searchHotelTickets" style="-fx-background-color: #1a73e8; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 20; -fx-padding: 10 24 10 24; -fx-cursor: hand;" text="Search Hotels" />
                                        </children>
                                     </HBox>
                                  </children>

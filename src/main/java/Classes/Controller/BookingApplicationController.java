@@ -179,8 +179,6 @@ public class BookingApplicationController {
 
     @FXML 
     public void searchFlightTickets() {
-        searchTab.setDisable(false);
-        searchLabel.setText("Flights");
 
         String origin = flightOrigin.getText();
         String destination = flightDestination.getText();
@@ -197,6 +195,9 @@ public class BookingApplicationController {
             return;
         }
 
+        searchTab.setDisable(false);
+        searchLabel.setText("Flights");
+
         for (Ticket ticket: flightTickets) {
             tickets.add(ticket);
         }
@@ -208,8 +209,6 @@ public class BookingApplicationController {
     }
     @FXML 
     public void searchHotelTickets() {
-        searchTab.setDisable(false);
-        searchLabel.setText("Hotels");
 
         String destination = hotelDestination.getText();
         LocalDate checkInDate = hotelCheckIn.getValue();
@@ -225,6 +224,9 @@ public class BookingApplicationController {
             hotelError.setText(x.getMessage());
             return;
         }
+
+        searchTab.setDisable(false);
+        searchLabel.setText("Hotels");
 
         for (Ticket ticket: hotelTickets) {
             tickets.add(ticket);
