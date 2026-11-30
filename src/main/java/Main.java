@@ -486,7 +486,7 @@ public class Main {
         System.out.println("Please insert your credit card number");
         while (true) {
             String input = readLine().replaceAll("[\\s-]", "");
-            if (input.matches("[0-9]{13,19}") && isValidCreditCard(input)) {
+            if (isValidCreditCard(input)) {
                 return input;
             }
             System.out.println("Please put a valid card (13-19 digits)");
@@ -537,33 +537,9 @@ public class Main {
         return address;
     }
 
-    /** Luhn checksum. Only plain ASCII digits are accepted; an empty string is not a card. */
+    /** Any string of 13 to 19 plain ASCII digits is accepted as a card number. */
     public static boolean isValidCreditCard(String cardNumber) {
-        if (cardNumber == null || cardNumber.isEmpty()) {
-            return false;
-        }
-        int sum = 0;
-        boolean alternate = false;
-
-        for (int i = cardNumber.length() - 1; i >= 0; i--) {
-            char c = cardNumber.charAt(i);
-            if (c < '0' || c > '9') {
-                return false;
-            }
-            int digit = c - '0';
-
-            if (alternate) {
-                digit *= 2;
-                if (digit > 9) {
-                    digit -= 9;
-                }
-            }
-
-            sum += digit;
-            alternate = !alternate;
-        }
-
-        return sum % 10 == 0;
+        return cardNumber != null && cardNumber.matches("[0-9]{13,19}");
     }
 
     // ------------------------------------------------------------------ input helpers

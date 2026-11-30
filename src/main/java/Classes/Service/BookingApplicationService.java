@@ -349,37 +349,14 @@ public class BookingApplicationService {
 
     private String validCreditCard(String CreditCard) {
         String card = CreditCard == null ? "" : CreditCard.replaceAll("[\\s-]", "");
-        if (!card.matches("[0-9]{13,19}") || !isValidCreditCard(card)) {
+        if (!isValidCreditCard(card)) {
             throw new IllegalArgumentException("Please put a valid card (13-19 digits)");
         }
         return card;
     }
 
+    /** Any string of 13 to 19 plain ASCII digits is accepted as a card number. */
     public static boolean isValidCreditCard(String cardNumber) {
-        if (cardNumber == null || cardNumber.isEmpty()) {
-            return false;
-        }
-        int sum = 0;
-        boolean alternate = false;
-
-        for (int i = cardNumber.length() - 1; i >= 0; i--) {
-            char c = cardNumber.charAt(i);
-            if (c < '0' || c > '9') {
-                return false;
-            }
-            int digit = c - '0';
-
-            if (alternate) {
-                digit *= 2;
-                if (digit > 9) {
-                    digit -= 9;
-                }
-            }
-
-            sum += digit;
-            alternate = !alternate;
-        }
-
-        return sum % 10 == 0;
+        return cardNumber != null && cardNumber.matches("[0-9]{13,19}");
     }
 }
